@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Akademik Mahasiswa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SI</div>
+      <div>
+        <div class="brand-title">Sistem Informasi Akademik</div>
+        <div class="brand-sub">Simulasi Portal &amp; Dashboard Mahasiswa</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="clockDisplay" class="brand-sub"></span>
+      <button type="button" id="topLogoutBtn" class="btn-top-logout hidden">
+        Keluar
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAMPILAN 1: HALAMAN LOGIN -->
+    <section id="loginView" class="portal-grid" aria-label="Halaman Login Mahasiswa">
+      <div class="info-panel">
+        <div>
+          <h1>Portal Layanan Akademik Mahasiswa</h1>
+          <p>
+            Masuk menggunakan NPM mahasiswa dan kata sandi akun untuk mengakses
+            dashboard perkuliahan, jadwal, nilai semester, dan data profil.
+          </p>
+          <ul class="info-list">
+            <li><strong>Dashboard Akademik:</strong> Pantau IPK, SKS, dan status aktif</li>
+            <li><strong>Jadwal Kuliah:</strong> Lihat jadwal mata kuliah semester berjalan</li>
+            <li><strong>KHS &amp; Nilai:</strong> Rekap nilai per mata kuliah</li>
+          </ul>
+        </div>
+
+        <div class="demo-box">
+          <strong>Akun Contoh (Simulasi Lokal):</strong><br />
+          NPM: <code>G1A023001</code> | Password: <code>Mhs12345</code><br />
+          NPM: <code>G1A023002</code> | Password: <code>Kampus2026</code>
+        </div>
+      </div>
+        
+      <div class="login-panel">
+        <h2>Masuk ke Portal</h2>
+        <p class="login-desc">Gunakan NPM dan kata sandi mahasiswa Anda.</p>
+
+        <form id="studentLoginForm" novalidate>
+          <div class="form-group">
+            <label for="npm">NPM Mahasiswa</label>
+            <input
+              type="text"
+              id="npm"
+              name="npm"
+              placeholder="Contoh: G1A023001"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Kata Sandi</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Masukkan kata sandi"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" id="togglePassword" class="toggle-btn">
+                Lihat
+              </button>
+            </div>
+          </div>
+
+          <div class="form-meta">
+            <label class="remember-label">
+              <input type="checkbox" id="rememberNpm" />
+              <span>Ingat NPM di perangkat ini</span>
+            </label>
+            <span>Simulasi Lokal</span>
+          </div>
+
+          <button type="submit" class="btn-submit">Masuk ke Dashboard</button>
+        </form>
+
+        <div id="alertBox" class="alert" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- TAMPILAN 2: HALAMAN DASHBOARD MAHASISWA -->
+    <section id="dashboardView" class="dashboard-wrapper hidden" aria-label="Dashboard Mahasiswa">
+      <!-- Banner Selamat Datang -->
+      <div class="welcome-card">
+        <div>
+          <span class="badge-status" id="dashStatus">AKTIF</span>
+          <h1 id="dashWelcomeName">Selamat Datang, Mahasiswa</h1>
+          <p id="dashSubtitle">NPM: - | Program Studi: - | Dosen PA: -</p>
+        </div>
+        <button type="button" id="dashLogoutBtn" class="btn-logout-large">
+          Keluar Akun
+        </button>
+      </div>
+
+      <!-- Kartu Statistik Akademik -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Indeks Prestasi Kumulatif (IPK)</span>
+          <strong class="stat-value" id="dashIpk">0.00</strong>
+          <span class="stat-note">Skala 4.00</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total SKS Lulus</span>
+          <strong class="stat-value" id="dashSks">0 SKS</strong>
+          <span class="stat-note">Target lulus: 144 SKS</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Semester Berjalan</span>
+          <strong class="stat-value" id="dashSemester">Semester -</strong>
+          <span class="stat-note">Tahun Akademik 2026/2027</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">SKS Diambil Semester Ini</span>
+          <strong class="stat-value" id="dashCurrentSks">0 SKS</strong>
+          <span class="stat-note">KRS Disetujui</span>
+        </div>
+      </div>
+
+      <!-- Navigasi Tab Dashboard -->
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="jadwalTab">
+          Jadwal Kuliah
+        </button>
+        <button type="button" class="tab-btn" data-tab="khsTab">
+          Kartu Hasil Studi (KHS)
+        </button>
+        <button type="button" class="tab-btn" data-tab="profilTab">
+          Profil Mahasiswa
+        </button>
+      </div>
+
+      <!-- Tab 1: Jadwal Kuliah -->
+      <div id="jadwalTab" class="tab-content active">
+        <div class="card-box">
+          <h3>Jadwal Perkuliahan Semester Berjalan</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hari</th>
+                  <th>Waktu</th>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th>SKS</th>
+                  <th>Ruang</th>
+                  <th>Dosen Pengampu</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: KHS / Nilai -->
+      <div id="khsTab" class="tab-content">
+        <div class="card-box">
+          <h3>Rekapitulasi Nilai Semester Sebelumnya</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th>SKS</th>
+                  <th>Nilai Angka</th>
+                  <th>Nilai Huruf</th>
+                </tr>
+              </thead>
+              <tbody id="gradesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Profil Mahasiswa -->
+      <div id="profilTab" class="tab-content">
+        <div class="card-box">
+          <h3>Biodata &amp; Informasi Akademik</h3>
+          <div class="profile-grid">
+            <div class="profile-item">
+              <span>Nama Lengkap</span>
+              <strong id="profName">-</strong>
+            </div>
+            <div class="profile-item">
+              <span>Nomor Pokok Mahasiswa (NPM)</span>
+              <strong id="profNpm">-</strong>
+            </div>
+            <div class="profile-item">
+              <span>Fakultas</span>
+              <strong id="profFakultas">-</strong>
+            </div>
+            <div class="profile-item">
+              <span>Program Studi</span>
+              <strong id="profProdi">-</strong>
+            </div>
+            <div class="profile-item">
+              <span>Angkatan</span>
+              <strong id="profAngkatan">-</strong>
+            </div>
+            <div class="profile-item">
+              <span>Dosen Pembimbing Akademik</span>
+              <strong id="profDosenPa">-</strong>
+            </div>
+            <div class="profile-item">
+              <span>Email Institusi</span>
+              <strong id="profEmail">-</strong>
+            </div>
+            <div class="profile-item">
+              <span>Status Registrasi</span>
+              <strong id="profStatus">-</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Prototipe edukasi HTML/CSS/JavaScript — Bukan halaman resmi universitas.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
